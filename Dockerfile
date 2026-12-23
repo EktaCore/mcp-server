@@ -5,4 +5,4 @@ RUN npm ci
 COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
-ENTRYPOINT ["node", "dist/index.js"]
+CMD ["node", "dist/index.js"]
