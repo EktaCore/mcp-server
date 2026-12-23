@@ -1,0 +1,28 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - ektacoreApiKey
+    properties:
+      ektacoreApiKey:
+        type: string
+        title: EktaCore API Key
+        description: Your EktaCore API key (ek_test_* or ek_live_*). Request API access at https://ektacore.com/#api. Note that URL-based and profile-album tools require a B2B-enabled key.
+      ektacoreApiBase:
+        type: string
+        title: EktaCore API Base URL
+        default: https://ektacore.com
+        description: Optional HTTPS override for the EktaCore API base URL (defaults to https://ektacore.com; http:// is permitted only for localhost/127.0.0.1).
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['dist/index.js'],
+      env: {
+        EKTACORE_API_KEY: config.ektacoreApiKey,
+        ...(config.ektacoreApiBase ? { EKTACORE_API_BASE: config.ektacoreApiBase } : {})
+      }
+    })
+  exampleConfig:
+    ektacoreApiKey: ek_test_example_key
+    ektacoreApiBase: https://ektacore.com

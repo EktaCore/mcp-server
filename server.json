@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.ektacore/mcp-server",
+  "title": "EktaCore Portrait Authenticity",
+  "description": "Detect AI-generated portraits, screen profile albums, and issue EU AI Act Article 50 attestations.",
+  "websiteUrl": "https://ektacore.com/#mcp",
+  "version": "1.0.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@ektacore/mcp-server",
+      "version": "1.0.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "EKTACORE_API_KEY",
+          "description": "EktaCore API key (ek_test_... or ek_live_...). Request a free 50-scan sandbox key at https://ektacore.com/#api",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

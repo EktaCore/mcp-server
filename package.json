@@ -1,0 +1,62 @@
+{
+  "name": "@ektacore/mcp-server",
+  "version": "1.0.2",
+  "description": "Official Model Context Protocol (MCP) server for EktaCore: CPU-only AI-portrait detection, profile album consensus, and EU AI Act Article 50 cryptographic attestations.",
+  "mcpName": "com.ektacore/mcp-server",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "ektacore-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "smithery.yaml",
+    "glama.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "mcp-server",
+    "smithery",
+    "glama",
+    "pulsemcp",
+    "ektacore",
+    "deepfake-detection",
+    "ai-authenticity",
+    "face-verification",
+    "kyc",
+    "trust-and-safety",
+    "eu-ai-act",
+    "article-50",
+    "attestation"
+  ],
+  "author": "EktaCore",
+  "license": "Apache-2.0",
+  "homepage": "https://ektacore.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EktaCore/mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EktaCore/mcp-server/issues",
+    "email": "hello@ektacore.com"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
