@@ -1,9 +1,10 @@
 # @ektacore/mcp-server
 
-Official Model Context Protocol (MCP) server for **EktaCore**: CPU-fast camera-physics forensic portrait verification, multi-photo profile consensus, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.
+Official Model Context Protocol (MCP) server for **EktaCore**: static AI portrait and deepfake photo detection, multi-photo profile screening, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.
 
-- **~360 ms mean CPU latency** (zero GPU required, zero photos stored on disk in EEA/Frankfurt)
-- **Safe Harbor liveness routing** (`Uncertain` → `STEP_UP_LIVENESS`, avoiding false bans on compressed or filtered real portraits)
+- **~0.4s CPU latency** (zero GPU required, zero photos stored on disk in EEA/Frankfurt)
+- **Scope:** Static face portraits only (no video/audio or active human liveness; probabilistic screening, not a standalone legal certificate)
+- **Safe Harbor liveness routing** (`Uncertain` → `STEP_UP_LIVENESS`, avoiding false bans on compressed or retouched real portraits)
 - **Strict Public/MCP JSON sanitization** (strips internal scoring and telemetry, exposing only clean decision fields and plain-English findings)
 
 ---
@@ -11,7 +12,7 @@ Official Model Context Protocol (MCP) server for **EktaCore**: CPU-fast camera-p
 ## Requirements
 
 - **Node.js 18+** (uses built-in `fetch` and `stdio` MCP transport)
-- **EktaCore API Key** (`ek_test_*` or `ek_live_*`). Request API access at [https://ektacore.com/#api](https://ektacore.com/#api). Note: `verify_face_authenticity` with `image_url` and `verify_profile_album` require a B2B-enabled key.
+- **EktaCore API Key** (`ek_test_*` or `ek_live_*`). Get an instant free 50-scan sandbox key at [https://ektacore.com/#sandbox-signup](https://ektacore.com/#sandbox-signup). Self-serve `ek_test_*` sandbox keys work across all 3 tools (`image_base64`, `image_url`, and 2 to 3 URLs on `verify_profile_album`); paid B2B keys support 2 to 10 URLs per album.
 
 ### Environment Variables
 
@@ -115,7 +116,7 @@ async with stdio_client(server_params) as (read, write):
 
 ### 1. `verify_face_authenticity`
 
-Screens a single portrait image (`image_url` **or** `image_base64`) using `POST /api/v1/analyze/url` (B2B key required) or multipart `POST /api/v1/analyze?include_heatmap=false`.
+Screens a single portrait image (`image_url` **or** `image_base64`) using `POST /api/v1/analyze/url` or multipart `POST /api/v1/analyze?include_heatmap=false`.
 
 **Inputs:**
 - `image_url` (string, optional): Public HTTP/HTTPS image URL
@@ -129,11 +130,11 @@ Returns `verdict`, `confidence_tier`, `safe_harbor`, `recommended_action`, `ingr
 
 ### 2. `verify_profile_album`
 
-Evaluates a 2-10 photo profile album via `POST /api/v1/analyze/profile` (B2B key required) using EktaCore multi-photo consensus.
+Evaluates a multi-photo profile album via `POST /api/v1/analyze/profile` using EktaCore multi-photo consensus (2 to 3 URLs on free `ek_test_*` sandbox keys; 2 to 10 URLs on paid B2B keys).
 
 **Inputs:**
 - `profile_id` (string, optional): Client profile identifier
-- `image_urls` (string[], required, 2-10 URLs): Public HTTP/HTTPS portrait URLs
+- `image_urls` (string[], required, 2-3 URLs on sandbox / 2-10 on paid B2B): Public HTTP/HTTPS portrait URLs
 - `strict_mode`, `enforce_ingress_contract`, `shadow_soft_ingress` (boolean, optional)
 
 **Sanitized Output:**
