@@ -1,5 +1,8 @@
 # @ektacore/mcp-server
 
+[![Glama MCP Score](https://glama.ai/mcp/servers/EktaCore/mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/EktaCore/mcp-server)
+[![CI](https://github.com/EktaCore/mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/EktaCore/mcp-server/actions/workflows/ci.yml)
+
 Official Model Context Protocol (MCP) server for **EktaCore**: portrait authenticity and AI detection for static face photos, multi-photo profile screening, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.
 
 - **~0.4s CPU latency** (zero GPU required, zero photos stored on disk in EEA/Frankfurt)
