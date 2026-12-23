@@ -2,14 +2,14 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.ektacore/mcp-server",
   "title": "EktaCore Portrait Authenticity",
-  "description": "Detect AI-generated portraits, screen profile albums, and issue signed audit receipts supporting EU AI Act Article 50 workflows.",
+  "description": "Verify portrait authenticity, detect AI-generated face photos, screen profile albums, and issue signed audit receipts supporting EU AI Act Article 50 workflows.",
   "websiteUrl": "https://ektacore.com/#mcp",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@ektacore/mcp-server",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "transport": {
         "type": "stdio"
       },

@@ -1,7 +1,7 @@
 {
   "name": "@ektacore/mcp-server",
-  "version": "1.0.3",
-  "description": "Official Model Context Protocol (MCP) server for EktaCore: CPU-only AI-portrait detection, profile album consensus, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.",
+  "version": "1.0.4",
+  "description": "Official Model Context Protocol (MCP) server for EktaCore: portrait authenticity and AI detection, multi-photo profile checks, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.",
   "mcpName": "com.ektacore/mcp-server",
   "type": "module",
   "main": "dist/index.js",
@@ -53,7 +53,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

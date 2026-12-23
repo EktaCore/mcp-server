@@ -1,6 +1,6 @@
 # @ektacore/mcp-server
 
-Official Model Context Protocol (MCP) server for **EktaCore**: static AI portrait and deepfake photo detection, multi-photo profile screening, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.
+Official Model Context Protocol (MCP) server for **EktaCore**: portrait authenticity and AI detection for static face photos, multi-photo profile screening, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.
 
 - **~0.4s CPU latency** (zero GPU required, zero photos stored on disk in EEA/Frankfurt)
 - **Scope:** Static face portraits only (no video/audio or active human liveness; probabilistic screening, not a standalone legal certificate)

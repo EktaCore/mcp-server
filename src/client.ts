@@ -533,7 +533,7 @@ export class EktaCoreClient {
       const headers = new Headers(init.headers);
       headers.set("X-API-Key", this.apiKey);
       headers.set("Accept", "application/json");
-      headers.set("User-Agent", "ektacore-mcp-server/1.0.3");
+      headers.set("User-Agent", "ektacore-mcp-server/1.0.4");
 
       const response = await this.fetchFn(`${this.apiBase}${path}`, {
         ...init,
