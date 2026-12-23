@@ -1,6 +1,6 @@
 {
   "name": "@ektacore/mcp-server",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Official Model Context Protocol (MCP) server for EktaCore: CPU-only AI-portrait detection, profile album consensus, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.",
   "mcpName": "com.ektacore/mcp-server",
   "type": "module",

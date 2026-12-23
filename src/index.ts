@@ -25,7 +25,7 @@ function toSdkToolResult(result: McpToolResult) {
 export function createEktaCoreMcpServer(deps?: ToolHandlerDeps): McpServer {
   const server = new McpServer({
     name: "ektacore",
-    version: "1.0.2",
+    version: "1.0.3",
   });
 
   server.tool(
