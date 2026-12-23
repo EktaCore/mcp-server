@@ -4,3 +4,4 @@ dist-test
 tests
 .git
 .env
+.github
