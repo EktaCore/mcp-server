@@ -97,7 +97,7 @@ export function createEktaCoreMcpServer(deps?: ToolHandlerDeps): McpServer {
 
   server.tool(
     "issue_art50_attestation",
-    "Analyze a portrait image (via URL or base64) and issue a cryptographically signed HMAC-SHA256 EktaCore authenticity attestation token alongside a sanitized EU AI Act Article 50 verdict.",
+    "Analyze a portrait image (via URL or base64) and issue a cryptographically signed HMAC-SHA256 EktaCore authenticity attestation token alongside a sanitized probabilistic verdict to support EU AI Act Article 50 audit workflows.",
     {
       image_url: z
         .string()

@@ -1,6 +1,6 @@
 # @ektacore/mcp-server
 
-Official Model Context Protocol (MCP) server for **EktaCore**: CPU-fast camera-physics forensic portrait verification, multi-photo profile consensus, and EU AI Act Article 50 cryptographic attestations.
+Official Model Context Protocol (MCP) server for **EktaCore**: CPU-fast camera-physics forensic portrait verification, multi-photo profile consensus, and signed HMAC-SHA256 audit receipts supporting EU AI Act Article 50 workflows.
 
 - **~360 ms mean CPU latency** (zero GPU required, zero photos stored on disk in EEA/Frankfurt)
 - **Safe Harbor liveness routing** (`Uncertain` → `STEP_UP_LIVENESS`, avoiding false bans on compressed or filtered real portraits)
@@ -141,7 +141,7 @@ Returns `profile_id`, `profile_verdict` (`VERIFIED_AUTHENTIC` | `FLAGGED_SYNTHET
 
 ### 3. `issue_art50_attestation`
 
-Analyzes a portrait (`image_url` **or** `image_base64`) with `include_attestation=true` and returns a signed HMAC-SHA256 `attestation_token` alongside the sanitized verdict and EU AI Act Article 50 classification metadata.
+Analyzes a portrait (`image_url` **or** `image_base64`) with `include_attestation=true` and returns a signed HMAC-SHA256 `attestation_token` audit receipt alongside the sanitized probabilistic verdict to support EU AI Act Article 50 governance workflows (not a standalone legal compliance certificate).
 
 ---
 
